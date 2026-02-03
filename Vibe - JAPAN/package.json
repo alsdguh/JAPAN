@@ -1,0 +1,7 @@
+{
+  "name": "japan-quiz",
+  "private": true,
+  "scripts": {
+    "watch": "node watch-deploy.js"
+  }
+}

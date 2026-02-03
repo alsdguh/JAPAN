@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>일본어 단어 퀴즈</title>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-881CBZYTSK"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-881CBZYTSK');
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- 상단 헤더 (야후 재팬 스타일) -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#" class="logo" id="logo-link">
+        <span class="logo-icon" aria-hidden="true">🎌</span>
+        <span class="logo-text">일본어<span class="logo-accent"> 퀴즈</span></span>
+      </a>
+      <nav class="top-nav">
+        <a href="#" class="nav-link active" data-screen="start">퀴즈</a>
+        <a href="#" class="nav-link" data-screen="start">오늘의 단어</a>
+        <a href="#" class="nav-link" data-screen="start">처음으로</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="layout">
+    <!-- 좌측 사이드바: 카테고리 (아이콘 + 링크) -->
+    <aside class="sidebar sidebar-left">
+      <h2 class="sidebar-title">난이도</h2>
+      <ul class="category-list">
+        <li><a href="#" class="category-link" data-jlpt="5"><span class="cat-icon">📚</span>JLPT N5</a></li>
+        <li><a href="#" class="category-link" data-jlpt="4"><span class="cat-icon">📖</span>JLPT N4</a></li>
+        <li><a href="#" class="category-link" data-jlpt="3"><span class="cat-icon">📝</span>JLPT N3</a></li>
+        <li><a href="#" class="category-link" data-jlpt="2"><span class="cat-icon">💬</span>JLPT N2</a></li>
+        <li><a href="#" class="category-link" data-jlpt="1"><span class="cat-icon">🀄</span>JLPT N1</a></li>
+      </ul>
+    </aside>
+
+    <!-- 메인 콘텐츠 -->
+    <main class="main-content">
+      <div class="app">
+        <section id="start-screen" class="screen active">
+          <header class="header">
+            <h1 class="title">
+              <span class="title-kr">일본어 단어 퀴즈</span>
+              <span class="badge-new">NEW</span>
+            </h1>
+            <p class="subtitle">일본어 단어의 뜻을 맞춰보세요</p>
+          </header>
+          <div class="start-options">
+            <label class="option-label">
+              <span>난이도</span>
+              <select id="jlpt-level">
+                <option value="5" selected>N5 (초급)</option>
+                <option value="4">N4</option>
+                <option value="3">N3</option>
+                <option value="2">N2</option>
+                <option value="1">N1 (고급)</option>
+              </select>
+            </label>
+            <label class="option-label">
+              <span>문제 수</span>
+              <select id="quiz-count">
+                <option value="5">5문제</option>
+                <option value="10" selected>10문제</option>
+                <option value="15">15문제</option>
+                <option value="20">20문제</option>
+              </select>
+            </label>
+            <label class="option-label">
+              <span>모드</span>
+              <select id="quiz-mode">
+                <option value="jp-to-kr" selected>일본어 → 한국어</option>
+                <option value="kr-to-jp">한국어 → 일본어</option>
+              </select>
+            </label>
+          </div>
+          <button type="button" id="start-btn" class="btn btn-primary">퀴즈 시작</button>
+        </section>
+
+        <section id="quiz-screen" class="screen">
+          <div class="quiz-header">
+            <span id="progress-text" class="progress-text">1 / 10</span>
+            <div class="progress-bar">
+              <div id="progress-fill" class="progress-fill"></div>
+            </div>
+          </div>
+          <div class="question-area">
+            <p id="question-label" class="question-label">다음 단어의 뜻은?</p>
+            <p id="question-word" class="question-word"></p>
+          </div>
+          <div id="choices" class="choices"></div>
+          <button type="button" id="next-btn" class="btn btn-primary btn-block" disabled>다음</button>
+        </section>
+
+        <section id="result-screen" class="screen">
+          <header class="header">
+            <h2 class="result-title">결과</h2>
+            <div id="score-display" class="score-display">
+              <span id="score-value">0</span> / <span id="total-value">0</span>
+            </div>
+            <p id="score-message" class="score-message"></p>
+          </header>
+          <div id="result-summary" class="result-summary"></div>
+          <div class="result-actions">
+            <button type="button" id="retry-btn" class="btn btn-primary">다시 하기</button>
+            <button type="button" id="home-btn" class="btn btn-secondary">처음으로</button>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- 우측 사이드바: 유틸리티·프로모션 -->
+    <aside class="sidebar sidebar-right">
+      <div class="widget">
+        <h3 class="widget-title">오늘 날짜</h3>
+        <p id="today-date" class="widget-date"></p>
+      </div>
+      <div class="widget">
+        <h3 class="widget-title">인기 단어</h3>
+        <ul class="popular-list">
+          <li><span class="rank">1</span> 食べる</li>
+          <li><span class="rank">2</span> 勉強</li>
+          <li><span class="rank">3</span> ありがとう</li>
+        </ul>
+      </div>
+      <div class="widget">
+        <h3 class="widget-title">자주 틀리는 단어</h3>
+        <ul class="popular-list">
+          <li>聞く / 聴く</li>
+          <li>行く / 来る</li>
+        </ul>
+      </div>
+      <div class="widget promo-widget">
+        <h3 class="widget-title">프로모션 수신</h3>
+        <p class="widget-desc">이메일로 프로모션 소식을 보내드립니다.</p>
+        <form id="promo-form" class="promo-form">
+          <div class="form-group">
+            <label for="promo-name">이름</label>
+            <input type="text" id="promo-name" name="name" class="form-input" placeholder="홍길동" required>
+          </div>
+          <div class="form-group">
+            <label for="promo-email">이메일</label>
+            <input type="email" id="promo-email" name="email" class="form-input" placeholder="example@email.com" required>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">등록하기</button>
+          <p id="promo-feedback" class="form-feedback" role="status"></p>
+        </form>
+      </div>
+    </aside>
+
+    <!-- 가나 표 (좌측 사이드바 + 메인 아래쪽) -->
+    <section class="kana-section" aria-label="히라가나 가타카나 표">
+      <div class="kana-section-inner">
+        <div class="kana-widget kana-pair">
+          <h3 class="widget-title">히라가나</h3>
+          <div class="kana-table-wrap">
+            <table class="kana-table kana-hiragana" aria-label="히라가나 표">
+              <tbody>
+                <tr><td>あ</td><td>か</td><td>さ</td><td>た</td><td>な</td><td>は</td><td>ま</td><td>や</td><td>ら</td><td>わ</td></tr>
+                <tr><td>い</td><td>き</td><td>し</td><td>ち</td><td>に</td><td>ひ</td><td>み</td><td></td><td>り</td><td></td></tr>
+                <tr><td>う</td><td>く</td><td>す</td><td>つ</td><td>ぬ</td><td>ふ</td><td>む</td><td>ゆ</td><td>る</td><td>を</td></tr>
+                <tr><td>え</td><td>け</td><td>せ</td><td>て</td><td>ね</td><td>へ</td><td>め</td><td></td><td>れ</td><td></td></tr>
+                <tr><td>お</td><td>こ</td><td>そ</td><td>と</td><td>の</td><td>ほ</td><td>も</td><td>よ</td><td>ろ</td><td>ん</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="kana-widget kana-pair">
+          <h3 class="widget-title">가타카나</h3>
+          <div class="kana-table-wrap">
+            <table class="kana-table kana-katakana" aria-label="가타카나 표">
+              <tbody>
+                <tr><td>ア</td><td>カ</td><td>サ</td><td>タ</td><td>ナ</td><td>ハ</td><td>マ</td><td>ヤ</td><td>ラ</td><td>ワ</td></tr>
+                <tr><td>イ</td><td>キ</td><td>シ</td><td>チ</td><td>ニ</td><td>ヒ</td><td>ミ</td><td></td><td>リ</td><td></td></tr>
+                <tr><td>ウ</td><td>ク</td><td>ス</td><td>ツ</td><td>ヌ</td><td>フ</td><td>ム</td><td>ユ</td><td>ル</td><td>ヲ</td></tr>
+                <tr><td>エ</td><td>ケ</td><td>セ</td><td>テ</td><td>ネ</td><td>ヘ</td><td>メ</td><td></td><td>レ</td><td></td></tr>
+                <tr><td>オ</td><td>コ</td><td>ソ</td><td>ト</td><td>ノ</td><td>ホ</td><td>モ</td><td>ヨ</td><td>ロ</td><td>ン</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
